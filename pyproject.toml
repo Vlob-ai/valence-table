@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "valence-table"
+version = "0.1.0"
+description = "Table-driven valence classification and response shaping"
+requires-python = ">=3.11"
+license = {file = "LICENSE"}
+readme = "README.md"
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+minilm = ["torch>=2.2", "transformers>=4.41"]
+sentences = ["sentence-transformers>=3"]
+monitoring = ["psutil>=5.9"]
+
+[tool.setuptools]
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+packages = ["valence_table", "valence_table.examples"]
+package-dir = {"valence_table.examples" = "examples"}
+
+[tool.setuptools.package-data]
+"valence_table.examples" = ["*.json"]

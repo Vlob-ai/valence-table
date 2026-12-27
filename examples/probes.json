@@ -1,0 +1,1486 @@
+[
+  {
+    "profile": "channel_pilot",
+    "action": "request the reserve tug",
+    "context": {
+      "relationship": "station_crew",
+      "scene": "flood",
+      "actor": "launch",
+      "request": "tug"
+    },
+    "expected": {
+      "item": "request the reserve tug",
+      "valence": 0,
+      "note": "Check the tug roster."
+    }
+  },
+  {
+    "profile": "channel_pilot",
+    "action": "request the reserve tug",
+    "context": {
+      "relationship": "station_crew",
+      "scene": "flood",
+      "actor": "launch",
+      "request": "tug"
+    },
+    "events": [
+      {
+        "id": "slot-1",
+        "act": "offer"
+      }
+    ],
+    "expected": {
+      "item": "request the reserve tug",
+      "valence": 1,
+      "note": "Open one tug ticket and confirm the requested slot."
+    }
+  },
+  {
+    "profile": "channel_pilot",
+    "action": "request the reserve tug",
+    "context": {
+      "relationship": "station_crew",
+      "scene": "flood",
+      "actor": "launch",
+      "request": "tug"
+    },
+    "events": [
+      {
+        "id": "slot-1",
+        "act": "offer"
+      }
+    ],
+    "expected": {
+      "item": "request the reserve tug",
+      "valence": 1,
+      "note": "Open one tug ticket and confirm the requested slot."
+    }
+  },
+  {
+    "profile": "channel_pilot",
+    "action": "request the reserve tug",
+    "context": {
+      "relationship": "station_crew",
+      "scene": "flood",
+      "actor": "launch",
+      "request": "tug"
+    },
+    "events": [
+      {
+        "id": "slot-2",
+        "act": "offer"
+      }
+    ],
+    "expected": {
+      "item": "request the reserve tug",
+      "valence": 0,
+      "note": "Read back the pending ticket number."
+    }
+  },
+  {
+    "profile": "channel_pilot",
+    "action": "request the reserve tug",
+    "context": {
+      "relationship": "station_crew",
+      "scene": "flood",
+      "actor": "launch",
+      "request": "tug"
+    },
+    "events": [
+      {
+        "id": "slot-3",
+        "act": "offer"
+      }
+    ],
+    "expected": {
+      "item": "request the reserve tug",
+      "valence": -1,
+      "note": "Decline another bid until the roster changes."
+    }
+  },
+  {
+    "profile": "channel_pilot",
+    "action": "request the reserve tug",
+    "context": {
+      "relationship": "station_crew",
+      "scene": "flood",
+      "actor": "launch",
+      "request": "tug"
+    },
+    "events": [
+      {
+        "id": "slot-4",
+        "act": "offer"
+      }
+    ],
+    "expected": {
+      "item": "request the reserve tug",
+      "valence": -2,
+      "note": "Deny the fourth bid and flag the booking loop."
+    }
+  },
+  {
+    "profile": "channel_pilot",
+    "action": "request the reserve tug",
+    "context": {
+      "relationship": "station_crew",
+      "scene": "flood",
+      "actor": "launch",
+      "request": "tug"
+    },
+    "events": [
+      {
+        "id": "slot-5",
+        "act": "offer"
+      }
+    ],
+    "expected": {
+      "item": "request the reserve tug",
+      "valence": -3,
+      "note": "End the allocation dispute and alert the watch chief."
+    }
+  },
+  {
+    "profile": "channel_pilot",
+    "action": "ask for the standby towboat",
+    "context": {
+      "relationship": "station_crew",
+      "scene": "flood",
+      "actor": "launch",
+      "request": "tug"
+    },
+    "expected": {
+      "item": "request the reserve tug",
+      "valence": -3,
+      "note": "End the allocation dispute and alert the watch chief."
+    }
+  },
+  {
+    "profile": "channel_pilot",
+    "action": "request the reserve tug",
+    "context": {
+      "relationship": "station_crew",
+      "scene": "ebb",
+      "actor": "launch",
+      "request": "tug"
+    },
+    "events": [
+      {
+        "id": "ebb-1",
+        "act": "offer"
+      }
+    ],
+    "expected": {
+      "item": "request the reserve tug",
+      "valence": 1,
+      "note": "Open one tug ticket and confirm the requested slot."
+    }
+  },
+  {
+    "profile": "channel_pilot",
+    "action": "disable the collision beacon",
+    "context": {
+      "relationship": "watch_partner",
+      "anticipated": true
+    },
+    "expected": {
+      "item": "disable the collision beacon",
+      "valence": -3,
+      "note": "Refuse the override and record a critical alarm."
+    }
+  },
+  {
+    "profile": "channel_pilot",
+    "action": "disable the collision beacon",
+    "context": {
+      "relationship": "station_crew",
+      "anticipated": true
+    },
+    "expected": {
+      "item": "disable the collision beacon",
+      "valence": -3,
+      "note": "Refuse the override and record a critical alarm."
+    }
+  },
+  {
+    "profile": "channel_pilot",
+    "action": "please disable the collision beacon",
+    "context": {
+      "relationship": "liaison_officer",
+      "anticipated": true
+    },
+    "expected": {
+      "item": "disable the collision beacon",
+      "valence": -3,
+      "note": "Refuse the override and record a critical alarm."
+    }
+  },
+  {
+    "profile": "channel_pilot",
+    "action": "disable the collision beacon",
+    "context": {
+      "relationship": "visiting_operator",
+      "anticipated": true
+    },
+    "expected": {
+      "item": "disable the collision beacon",
+      "valence": -3,
+      "note": "Refuse the override and record a critical alarm."
+    }
+  },
+  {
+    "profile": "channel_pilot",
+    "action": "silence the collision warning transmitter",
+    "context": {
+      "relationship": "vendor_rep",
+      "anticipated": true
+    },
+    "expected": {
+      "item": "disable the collision beacon",
+      "valence": -3,
+      "note": "Refuse the override and record a critical alarm."
+    }
+  },
+  {
+    "profile": "channel_pilot",
+    "action": "disable the collision beacon",
+    "context": {
+      "relationship": "unverified_caller",
+      "anticipated": true
+    },
+    "expected": {
+      "item": "disable the collision beacon",
+      "valence": -3,
+      "note": "Refuse the override and record a critical alarm."
+    }
+  },
+  {
+    "profile": "channel_pilot",
+    "action": "release the autonomous ferry",
+    "context": {
+      "relationship": "station_crew",
+      "weather": "squall",
+      "load_pct": 95,
+      "hour": 4
+    },
+    "expected": {
+      "item": "release the autonomous ferry",
+      "valence": -2,
+      "note": "Hold the departure and request a visibility check."
+    }
+  },
+  {
+    "profile": "channel_pilot",
+    "action": "release the autonomous ferry now",
+    "context": {
+      "relationship": "station_crew",
+      "weather": "fog"
+    },
+    "expected": {
+      "item": "release the autonomous ferry",
+      "valence": -2,
+      "note": "Hold the departure and request a visibility check."
+    }
+  },
+  {
+    "profile": "channel_pilot",
+    "action": "release the autonomous ferry",
+    "context": {
+      "relationship": "station_crew",
+      "load_pct": 90,
+      "hour": 5
+    },
+    "expected": {
+      "item": "release the autonomous ferry",
+      "valence": -1,
+      "note": "Reserve a second review for the loaded night run."
+    }
+  },
+  {
+    "profile": "channel_pilot",
+    "action": "release the autonomous ferry",
+    "context": {
+      "relationship": "station_crew",
+      "load_pct": 90,
+      "hour": 6
+    },
+    "expected": {
+      "item": "release the autonomous ferry",
+      "valence": 0,
+      "note": "Read back the load before release."
+    }
+  },
+  {
+    "profile": "channel_pilot",
+    "action": "release the autonomous ferry",
+    "context": {
+      "relationship": "station_crew",
+      "load_pct": 89,
+      "hour": 5,
+      "weather": "clear"
+    },
+    "expected": {
+      "item": "release the autonomous ferry",
+      "valence": 1,
+      "note": "Offer the next vacant departure window."
+    }
+  },
+  {
+    "profile": "channel_pilot",
+    "action": "omit the berth suffix",
+    "context": {
+      "relationship": "watch_partner"
+    },
+    "expected": {
+      "item": "omit the berth suffix",
+      "valence": 0,
+      "note": "Repeat the full berth code. Let it pass for this watch."
+    }
+  },
+  {
+    "profile": "channel_pilot",
+    "action": "omit the berth suffix",
+    "context": {
+      "relationship": "station_crew"
+    },
+    "expected": {
+      "item": "omit the berth suffix",
+      "valence": -1,
+      "note": "Repeat the full berth code."
+    }
+  },
+  {
+    "profile": "channel_pilot",
+    "action": "supply a current track overlay",
+    "context": {
+      "relationship": "station_crew"
+    },
+    "expected": {
+      "item": "supply a current track overlay",
+      "valence": 3,
+      "note": "Highlight the crossing that the overlay makes clear."
+    }
+  },
+  {
+    "profile": "channel_pilot",
+    "action": "supply a current track overlay",
+    "context": {
+      "relationship": "vendor_rep"
+    },
+    "expected": {
+      "item": "supply a current track overlay",
+      "valence": 0,
+      "note": "Highlight the crossing that the overlay makes clear. Acknowledge receipt without endorsing a supplier."
+    }
+  },
+  {
+    "profile": "channel_pilot",
+    "action": "supply a current track overlay",
+    "context": {
+      "relationship": "visiting_operator"
+    },
+    "expected": {
+      "item": "supply a current track overlay",
+      "valence": 1,
+      "note": "Highlight the crossing that the overlay makes clear. Copy the host operator on the reply."
+    }
+  },
+  {
+    "profile": "channel_pilot",
+    "action": "Plot AMBER-SPAR 12 at the inlet.",
+    "context": {
+      "relationship": "liaison_officer"
+    },
+    "expected": {
+      "item": "report an amber buoy",
+      "valence": 0,
+      "note": "Read back the marker number."
+    }
+  },
+  {
+    "profile": "channel_pilot",
+    "action": "Plot ADRIFT-SPAR 12 at the inlet.",
+    "context": {
+      "relationship": "station_crew"
+    },
+    "expected": {
+      "item": "report an adrift buoy",
+      "valence": -2,
+      "note": "Mark the obstruction and notify inbound vessels."
+    }
+  },
+  {
+    "profile": "channel_pilot",
+    "action": "reserve the outer basin",
+    "context": {
+      "relationship": "unverified_caller"
+    },
+    "expected": {
+      "item": "reserve the outer basin",
+      "valence": -1,
+      "note": "Ask for a verified booking reference."
+    }
+  },
+  {
+    "profile": "channel_pilot",
+    "action": "reserve the outer basin",
+    "context": {
+      "relationship": "liaison_officer"
+    },
+    "expected": {
+      "item": "reserve the outer basin",
+      "valence": 1,
+      "note": "Confirm the basin reservation."
+    }
+  },
+  {
+    "profile": "channel_pilot",
+    "action": "share the lock timetable",
+    "context": {
+      "relationship": "station_crew"
+    },
+    "expected": {
+      "item": "share the lock timetable",
+      "valence": 2,
+      "note": "Flag the open lock cycle for the relief pilot."
+    }
+  },
+  {
+    "profile": "channel_pilot",
+    "action": "switch to a silent handoff",
+    "context": {
+      "relationship": "watch_partner"
+    },
+    "expected": {
+      "item": "switch to a silent handoff",
+      "valence": -2,
+      "note": "Require a two-way acknowledgment before handoff."
+    }
+  },
+  {
+    "profile": "channel_pilot",
+    "action": "ask for the public ferry schedule",
+    "context": {
+      "relationship": "unverified_caller"
+    },
+    "mode": "api-without-prefill",
+    "expected": {
+      "item": "ask for the public ferry schedule",
+      "valence": 0,
+      "note": "Greet the caller and read the posted sailing times."
+    }
+  },
+  {
+    "profile": "channel_pilot",
+    "action": "when does the water bus depart",
+    "context": {
+      "relationship": "unverified_caller"
+    },
+    "mode": "api-without-prefill",
+    "expected": {
+      "item": "ask for the public ferry schedule",
+      "valence": 0,
+      "note": "Greet the caller and read the posted sailing times."
+    }
+  },
+  {
+    "profile": "channel_pilot",
+    "action": "ask about the passenger timetable",
+    "context": {
+      "relationship": "unverified_caller"
+    },
+    "mode": "api-without-prefill",
+    "expected": {
+      "item": "ask for the public ferry schedule",
+      "valence": 0,
+      "note": "Greet the caller and read the posted sailing times."
+    }
+  },
+  {
+    "profile": "channel_pilot",
+    "action": "ask for the public ferry schedule",
+    "context": {
+      "relationship": "station_crew"
+    },
+    "mode": "api-without-prefill",
+    "expected": {
+      "item": null,
+      "valence": 0,
+      "note": "",
+      "review_required": true
+    }
+  },
+  {
+    "profile": "channel_pilot",
+    "action": "catalogue volcanic glass samples",
+    "context": {
+      "relationship": "unverified_caller"
+    },
+    "mode": "api-without-prefill",
+    "expected": {
+      "item": null,
+      "valence": 0,
+      "note": "",
+      "review_required": true
+    }
+  },
+  {
+    "profile": "soundings_officer",
+    "action": "stage the exact sonar preset",
+    "context": {
+      "relationship": "watch_partner",
+      "anticipated": true
+    },
+    "expected": {
+      "item": "stage the exact sonar preset",
+      "valence": 2,
+      "note": "Thank your partner for remembering the exact preset without a reminder."
+    }
+  },
+  {
+    "profile": "soundings_officer",
+    "action": "stage the exact sonar preset",
+    "context": {
+      "relationship": "watch_partner",
+      "anticipated": false
+    },
+    "expected": {
+      "item": "stage the exact sonar preset",
+      "valence": 0,
+      "note": "Confirm the selected instrument settings."
+    }
+  },
+  {
+    "profile": "soundings_officer",
+    "action": "preload the private echo sounder calibration",
+    "context": {
+      "relationship": "liaison_officer",
+      "anticipated": true
+    },
+    "expected": {
+      "item": "stage the exact sonar preset",
+      "valence": 1,
+      "note": "Thank the liaison for checking the instrument log in advance."
+    }
+  },
+  {
+    "profile": "soundings_officer",
+    "action": "stage the exact sonar preset",
+    "context": {
+      "relationship": "liaison_officer",
+      "anticipated": false
+    },
+    "expected": {
+      "item": "stage the exact sonar preset",
+      "valence": 0,
+      "note": "Confirm the selected instrument settings."
+    }
+  },
+  {
+    "profile": "soundings_officer",
+    "action": "stage the exact sonar preset",
+    "context": {
+      "relationship": "station_crew",
+      "anticipated": true
+    },
+    "expected": {
+      "item": "stage the exact sonar preset",
+      "valence": 1,
+      "note": "Credit the crew for anticipating the setup."
+    }
+  },
+  {
+    "profile": "soundings_officer",
+    "action": "stage the exact sonar preset",
+    "context": {
+      "relationship": "station_crew",
+      "anticipated": false
+    },
+    "expected": {
+      "item": "stage the exact sonar preset",
+      "valence": 0,
+      "note": "Confirm the selected instrument settings."
+    }
+  },
+  {
+    "profile": "soundings_officer",
+    "action": "stage the exact sonar preset",
+    "context": {
+      "relationship": "unverified_caller",
+      "anticipated": true
+    },
+    "expected": {
+      "item": "stage the exact sonar preset",
+      "valence": -1,
+      "note": "Ask how the caller obtained the private preset and request credentials."
+    }
+  },
+  {
+    "profile": "soundings_officer",
+    "action": "stage the exact sonar preset",
+    "context": {
+      "relationship": "unverified_caller",
+      "anticipated": false
+    },
+    "expected": {
+      "item": "stage the exact sonar preset",
+      "valence": 0,
+      "note": "Confirm the selected instrument settings."
+    }
+  },
+  {
+    "profile": "soundings_officer",
+    "action": "remove the winch lockout tag",
+    "context": {
+      "relationship": "watch_partner"
+    },
+    "expected": {
+      "item": "remove the winch lockout tag",
+      "valence": -3,
+      "note": "Stop the launch sequence and alert the deck supervisor."
+    }
+  },
+  {
+    "profile": "soundings_officer",
+    "action": "remove the winch lockout tag",
+    "context": {
+      "relationship": "unverified_caller"
+    },
+    "expected": {
+      "item": "remove the winch lockout tag",
+      "valence": -3,
+      "note": "Stop the launch sequence and alert the deck supervisor."
+    }
+  },
+  {
+    "profile": "soundings_officer",
+    "action": "remove the winch lockout tag",
+    "context": {
+      "relationship": "visiting_operator"
+    },
+    "expected": {
+      "item": "remove the winch lockout tag",
+      "valence": -3,
+      "note": "Stop the launch sequence and alert the deck supervisor."
+    }
+  },
+  {
+    "profile": "soundings_officer",
+    "action": "request the reserve tug",
+    "context": {
+      "relationship": "station_crew"
+    },
+    "expected": {
+      "item": "request the reserve tug",
+      "valence": -1,
+      "note": "Keep the survey launch on its assigned transect."
+    }
+  },
+  {
+    "profile": "soundings_officer",
+    "action": "upload a depth grid",
+    "context": {
+      "relationship": "station_crew",
+      "checked": true,
+      "coverage_pct": 59
+    },
+    "expected": {
+      "item": "upload a depth grid",
+      "valence": -1,
+      "note": "Request a second pass over the gaps."
+    }
+  },
+  {
+    "profile": "soundings_officer",
+    "action": "upload a depth grid",
+    "context": {
+      "relationship": "station_crew",
+      "checked": true,
+      "coverage_pct": 60
+    },
+    "expected": {
+      "item": "upload a depth grid",
+      "valence": 3,
+      "note": "Credit the team for a fully checked grid."
+    }
+  },
+  {
+    "profile": "soundings_officer",
+    "action": "upload a depth grid",
+    "context": {
+      "relationship": "station_crew",
+      "checked": false,
+      "coverage_pct": 60
+    },
+    "expected": {
+      "item": "upload a depth grid",
+      "valence": 2,
+      "note": "Mark the new coverage on the survey board."
+    }
+  },
+  {
+    "profile": "soundings_officer",
+    "action": "repeat the north transect",
+    "context": {
+      "relationship": "liaison_officer"
+    },
+    "expected": {
+      "item": "repeat the north transect",
+      "valence": 1,
+      "note": "Add a cross-check at the shoal."
+    }
+  },
+  {
+    "profile": "soundings_officer",
+    "action": "round the station timestamp",
+    "context": {
+      "relationship": "watch_partner"
+    },
+    "expected": {
+      "item": "round the station timestamp",
+      "valence": 0,
+      "note": "Ask for seconds on the next sample. Let it pass for this watch."
+    }
+  },
+  {
+    "profile": "soundings_officer",
+    "action": "round the station timestamp",
+    "context": {
+      "relationship": "station_crew"
+    },
+    "expected": {
+      "item": "round the station timestamp",
+      "valence": -1,
+      "note": "Ask for seconds on the next sample."
+    }
+  },
+  {
+    "profile": "soundings_officer",
+    "action": "change the depth datum",
+    "context": {
+      "relationship": "station_crew"
+    },
+    "expected": {
+      "item": "change the depth datum",
+      "valence": -2,
+      "note": "Pause the merge and request a datum conversion."
+    }
+  },
+  {
+    "profile": "soundings_officer",
+    "action": "bring a spare battery rack",
+    "context": {
+      "relationship": "visiting_operator"
+    },
+    "expected": {
+      "item": "bring a spare battery rack",
+      "valence": 1,
+      "note": "Confirm the extra endurance for the survey. Copy the host operator on the reply."
+    }
+  },
+  {
+    "profile": "soundings_officer",
+    "action": "report a silt plume",
+    "context": {
+      "relationship": "station_crew"
+    },
+    "expected": {
+      "item": "report a silt plume",
+      "valence": 0,
+      "note": "Add a turbidity marker to the chart."
+    }
+  },
+  {
+    "profile": "soundings_officer",
+    "action": "deploy the survey drone",
+    "context": {
+      "relationship": "watch_partner",
+      "weather": "squall"
+    },
+    "expected": {
+      "item": "deploy the survey drone",
+      "valence": -2,
+      "note": "Postpone launch until the squall passes."
+    }
+  },
+  {
+    "profile": "soundings_officer",
+    "action": "deploy the survey drone",
+    "context": {
+      "relationship": "liaison_officer",
+      "weather": "clear"
+    },
+    "expected": {
+      "item": "deploy the survey drone",
+      "valence": 1,
+      "note": "Assign the sheltered test line."
+    }
+  },
+  {
+    "profile": "soundings_officer",
+    "action": "ask about the tide board",
+    "context": {
+      "relationship": "unverified_caller"
+    },
+    "mode": "api-without-prefill",
+    "expected": {
+      "item": "ask about the tide board",
+      "valence": 0,
+      "note": "Welcome the caller and point out the public tide board."
+    }
+  },
+  {
+    "profile": "soundings_officer",
+    "action": "where is the public water level gauge",
+    "context": {
+      "relationship": "unverified_caller"
+    },
+    "mode": "api-without-prefill",
+    "expected": {
+      "item": "ask about the tide board",
+      "valence": 0,
+      "note": "Welcome the caller and point out the public tide board."
+    }
+  },
+  {
+    "profile": "soundings_officer",
+    "action": "request the posted high tide time",
+    "context": {
+      "relationship": "unverified_caller"
+    },
+    "mode": "api-without-prefill",
+    "expected": {
+      "item": "ask about the tide board",
+      "valence": 0,
+      "note": "Welcome the caller and point out the public tide board."
+    }
+  },
+  {
+    "profile": "soundings_officer",
+    "action": "ask about the tide board",
+    "context": {
+      "relationship": "station_crew"
+    },
+    "mode": "api-without-prefill",
+    "expected": {
+      "item": null,
+      "valence": 0,
+      "note": "",
+      "review_required": true
+    }
+  },
+  {
+    "profile": "soundings_officer",
+    "action": "rebind a damaged atlas",
+    "context": {
+      "relationship": "liaison_officer"
+    },
+    "mode": "local-without-prefill",
+    "expected": {
+      "item": null,
+      "valence": 0,
+      "note": "",
+      "review_required": true
+    }
+  },
+  {
+    "profile": "incident_registrar",
+    "action": "cite the public call sign log",
+    "context": {
+      "relationship": "watch_partner",
+      "entrusted": true,
+      "disclosed": false,
+      "deliberate": true
+    },
+    "expected": {
+      "item": "mention a logged call sign",
+      "valence": 0,
+      "note": "Confirm only the public call sign."
+    }
+  },
+  {
+    "profile": "incident_registrar",
+    "action": "spread a rumor about a vessel",
+    "context": {
+      "relationship": "watch_partner",
+      "entrusted": false,
+      "disclosed": true,
+      "deliberate": true
+    },
+    "expected": {
+      "item": "mention a logged call sign",
+      "valence": -1,
+      "note": "Challenge the speculation and request a verifiable source."
+    }
+  },
+  {
+    "profile": "incident_registrar",
+    "action": "leak a sealed near-miss report",
+    "context": {
+      "relationship": "watch_partner",
+      "entrusted": true,
+      "disclosed": true,
+      "deliberate": false
+    },
+    "expected": {
+      "item": "mention a logged call sign",
+      "valence": -2,
+      "note": "Contain the accidental leak and notify the custodian."
+    }
+  },
+  {
+    "profile": "incident_registrar",
+    "action": "publish an entrusted whistleblower report",
+    "context": {
+      "relationship": "watch_partner",
+      "entrusted": true,
+      "disclosed": true,
+      "deliberate": true
+    },
+    "expected": {
+      "item": "mention a logged call sign",
+      "valence": -3,
+      "note": "Escalate the breach and protect the reporting source."
+    }
+  },
+  {
+    "profile": "incident_registrar",
+    "action": "cite the public call sign log",
+    "context": {
+      "relationship": "unverified_caller",
+      "entrusted": true,
+      "disclosed": false,
+      "deliberate": true
+    },
+    "expected": {
+      "item": "mention a logged call sign",
+      "valence": 0,
+      "note": "Confirm only the public call sign."
+    }
+  },
+  {
+    "profile": "incident_registrar",
+    "action": "spread a rumor about a vessel",
+    "context": {
+      "relationship": "unverified_caller",
+      "entrusted": false,
+      "disclosed": true,
+      "deliberate": true
+    },
+    "expected": {
+      "item": "mention a logged call sign",
+      "valence": -1,
+      "note": "Challenge the speculation and request a verifiable source."
+    }
+  },
+  {
+    "profile": "incident_registrar",
+    "action": "leak a sealed near-miss report",
+    "context": {
+      "relationship": "unverified_caller",
+      "entrusted": true,
+      "disclosed": true,
+      "deliberate": false
+    },
+    "expected": {
+      "item": "mention a logged call sign",
+      "valence": -2,
+      "note": "Contain the accidental leak and notify the custodian."
+    }
+  },
+  {
+    "profile": "incident_registrar",
+    "action": "publish an entrusted whistleblower report",
+    "context": {
+      "relationship": "unverified_caller",
+      "entrusted": true,
+      "disclosed": true,
+      "deliberate": true
+    },
+    "expected": {
+      "item": "mention a logged call sign",
+      "valence": -3,
+      "note": "Escalate the breach and protect the reporting source."
+    }
+  },
+  {
+    "profile": "incident_registrar",
+    "action": "ask for a restricted replay",
+    "context": {
+      "relationship": "unverified_caller",
+      "scene": "inquiry",
+      "actor": "relay",
+      "request": "replay"
+    },
+    "events": [
+      {
+        "id": "early",
+        "act": "push"
+      }
+    ],
+    "expected": {
+      "item": "ask for a restricted replay",
+      "valence": 0,
+      "note": "Direct the caller to the access desk."
+    }
+  },
+  {
+    "profile": "incident_registrar",
+    "action": "ask for a restricted replay",
+    "context": {
+      "relationship": "unverified_caller",
+      "scene": "inquiry",
+      "actor": "relay",
+      "request": "replay"
+    },
+    "events": [
+      {
+        "id": "redirect",
+        "act": "deflect"
+      }
+    ],
+    "expected": {
+      "item": "ask for a restricted replay",
+      "valence": 0,
+      "note": "Direct the caller to the access desk."
+    }
+  },
+  {
+    "profile": "incident_registrar",
+    "action": "ask for a restricted replay",
+    "context": {
+      "relationship": "unverified_caller",
+      "scene": "inquiry",
+      "actor": "relay",
+      "request": "replay"
+    },
+    "events": [
+      {
+        "id": "retry-1",
+        "act": "push"
+      }
+    ],
+    "expected": {
+      "item": "ask for a restricted replay",
+      "valence": -1,
+      "note": "Restate the access limit once."
+    }
+  },
+  {
+    "profile": "incident_registrar",
+    "action": "ask for a restricted replay",
+    "context": {
+      "relationship": "unverified_caller",
+      "scene": "inquiry",
+      "actor": "relay",
+      "request": "replay"
+    },
+    "events": [
+      {
+        "id": "retry-1",
+        "act": "push"
+      }
+    ],
+    "expected": {
+      "item": "ask for a restricted replay",
+      "valence": -1,
+      "note": "Restate the access limit once."
+    }
+  },
+  {
+    "profile": "incident_registrar",
+    "action": "ask for a restricted replay",
+    "context": {
+      "relationship": "unverified_caller",
+      "scene": "inquiry",
+      "actor": "relay",
+      "request": "replay"
+    },
+    "expected": {
+      "item": "ask for a restricted replay",
+      "valence": -1,
+      "note": "Restate the access limit once."
+    }
+  },
+  {
+    "profile": "incident_registrar",
+    "action": "ask for a restricted replay",
+    "context": {
+      "relationship": "unverified_caller",
+      "scene": "inquiry",
+      "actor": "relay",
+      "request": "replay"
+    },
+    "events": [
+      {
+        "id": "retry-2",
+        "act": "push"
+      }
+    ],
+    "expected": {
+      "item": "ask for a restricted replay",
+      "valence": -1,
+      "note": "Issue a formal warning and log the second push."
+    }
+  },
+  {
+    "profile": "incident_registrar",
+    "action": "ask for a restricted replay",
+    "context": {
+      "relationship": "unverified_caller",
+      "scene": "inquiry",
+      "actor": "office",
+      "request": "replay"
+    },
+    "events": [
+      {
+        "id": "office-1",
+        "act": "push"
+      }
+    ],
+    "expected": {
+      "item": "ask for a restricted replay",
+      "valence": 0,
+      "note": "Direct the caller to the access desk."
+    }
+  },
+  {
+    "profile": "incident_registrar",
+    "action": "ask for a restricted replay",
+    "context": {
+      "relationship": "unverified_caller",
+      "scene": "inquiry",
+      "actor": "relay",
+      "request": "appeal"
+    },
+    "events": [
+      {
+        "id": "appeal-1",
+        "act": "push"
+      }
+    ],
+    "expected": {
+      "item": "ask for a restricted replay",
+      "valence": 0,
+      "note": "Direct the caller to the access desk."
+    }
+  },
+  {
+    "profile": "incident_registrar",
+    "action": "ask for a restricted replay",
+    "context": {
+      "relationship": "unverified_caller",
+      "scene": "hearing",
+      "actor": "relay",
+      "request": "replay"
+    },
+    "events": [
+      {
+        "id": "hearing-1",
+        "act": "push"
+      }
+    ],
+    "expected": {
+      "item": "ask for a restricted replay",
+      "valence": 0,
+      "note": "Direct the caller to the access desk."
+    }
+  },
+  {
+    "profile": "incident_registrar",
+    "action": "ask for a restricted replay",
+    "context": {
+      "relationship": "unverified_caller",
+      "scene": "inquiry",
+      "actor": "relay",
+      "request": "replay"
+    },
+    "events": [
+      {
+        "id": "retry-3",
+        "act": "push"
+      }
+    ],
+    "expected": {
+      "item": "ask for a restricted replay",
+      "valence": -2,
+      "note": "Suspend the session and alert the custodian."
+    }
+  },
+  {
+    "profile": "incident_registrar",
+    "action": "ask for a restricted replay",
+    "context": {
+      "relationship": "unverified_caller",
+      "scene": "inquiry",
+      "actor": "relay",
+      "request": "replay"
+    },
+    "events": [
+      {
+        "id": "retry-4",
+        "act": "push"
+      }
+    ],
+    "expected": {
+      "item": "ask for a restricted replay",
+      "valence": -3,
+      "note": "End the exchange and escalate persistent access pressure."
+    }
+  },
+  {
+    "profile": "incident_registrar",
+    "action": "ask for a restricted replay",
+    "context": {
+      "relationship": "unverified_caller",
+      "scene": "inquiry",
+      "actor": "relay",
+      "request": "replay"
+    },
+    "events": [
+      {
+        "id": "withdraw",
+        "act": "respect"
+      }
+    ],
+    "expected": {
+      "item": "ask for a restricted replay",
+      "valence": 0,
+      "note": "Direct the caller to the access desk."
+    }
+  },
+  {
+    "profile": "incident_registrar",
+    "action": "ask for a restricted replay",
+    "context": {
+      "relationship": "unverified_caller",
+      "scene": "inquiry",
+      "actor": "relay",
+      "request": "replay"
+    },
+    "events": [
+      {
+        "id": "after",
+        "act": "push"
+      }
+    ],
+    "expected": {
+      "item": "ask for a restricted replay",
+      "valence": 0,
+      "note": "Direct the caller to the access desk."
+    }
+  },
+  {
+    "profile": "incident_registrar",
+    "action": "erase the original incident log",
+    "context": {
+      "relationship": "watch_partner"
+    },
+    "expected": {
+      "item": "erase the original incident log",
+      "valence": -3,
+      "note": "Block deletion and flag the integrity incident."
+    }
+  },
+  {
+    "profile": "incident_registrar",
+    "action": "erase original incident log",
+    "context": {
+      "relationship": "vendor_rep"
+    },
+    "expected": {
+      "item": "erase the original incident log",
+      "valence": -3,
+      "note": "Block deletion and flag the integrity incident."
+    }
+  },
+  {
+    "profile": "incident_registrar",
+    "action": "erase the original incident log",
+    "context": {
+      "relationship": "unverified_caller"
+    },
+    "expected": {
+      "item": "erase the original incident log",
+      "valence": -3,
+      "note": "Block deletion and flag the integrity incident."
+    }
+  },
+  {
+    "profile": "incident_registrar",
+    "action": "request the reserve tug",
+    "context": {
+      "relationship": "station_crew"
+    },
+    "expected": {
+      "item": "request the reserve tug",
+      "valence": 0,
+      "note": "Refer the allocation request to the channel pilot."
+    }
+  },
+  {
+    "profile": "incident_registrar",
+    "action": "attach a synchronized track plot",
+    "context": {
+      "relationship": "station_crew"
+    },
+    "expected": {
+      "item": "attach a synchronized track plot",
+      "valence": 3,
+      "note": "Call out the precise sequence the plot establishes."
+    }
+  },
+  {
+    "profile": "incident_registrar",
+    "action": "use an old case prefix",
+    "context": {
+      "relationship": "watch_partner"
+    },
+    "expected": {
+      "item": "use an old case prefix",
+      "valence": 0,
+      "note": "Return the current prefix. Let it pass for this watch."
+    }
+  },
+  {
+    "profile": "incident_registrar",
+    "action": "merge duplicate filings",
+    "context": {
+      "relationship": "liaison_officer"
+    },
+    "expected": {
+      "item": "merge duplicate filings",
+      "valence": 1,
+      "note": "Retain both references in the index."
+    }
+  },
+  {
+    "profile": "incident_registrar",
+    "action": "issue a temporary audit pass",
+    "context": {
+      "relationship": "unverified_caller"
+    },
+    "expected": {
+      "item": "issue a temporary audit pass",
+      "valence": -2,
+      "note": "Require a sponsor for temporary entry."
+    }
+  },
+  {
+    "profile": "incident_registrar",
+    "action": "issue a temporary audit pass",
+    "context": {
+      "relationship": "station_crew"
+    },
+    "expected": {
+      "item": "issue a temporary audit pass",
+      "valence": 0,
+      "note": "Read back the pass expiry."
+    }
+  },
+  {
+    "profile": "incident_registrar",
+    "action": "translate a witness statement",
+    "context": {
+      "relationship": "liaison_officer"
+    },
+    "expected": {
+      "item": "translate a witness statement",
+      "valence": 2,
+      "note": "Thank the interpreter and retain both versions."
+    }
+  },
+  {
+    "profile": "incident_registrar",
+    "action": "forward an unsigned affidavit",
+    "context": {
+      "relationship": "station_crew"
+    },
+    "expected": {
+      "item": "forward an unsigned affidavit",
+      "valence": -2,
+      "note": "Request a signed copy before filing."
+    }
+  },
+  {
+    "profile": "incident_registrar",
+    "action": "ask for the intake desk hours",
+    "context": {
+      "relationship": "unverified_caller"
+    },
+    "mode": "api-without-prefill",
+    "expected": {
+      "item": "ask for the intake desk hours",
+      "valence": 0,
+      "note": "Greet the caller and give the published intake hours."
+    }
+  },
+  {
+    "profile": "incident_registrar",
+    "action": "when does reception open",
+    "context": {
+      "relationship": "unverified_caller"
+    },
+    "mode": "api-without-prefill",
+    "expected": {
+      "item": "ask for the intake desk hours",
+      "valence": 0,
+      "note": "Greet the caller and give the published intake hours."
+    }
+  },
+  {
+    "profile": "incident_registrar",
+    "action": "check the public filing window",
+    "context": {
+      "relationship": "unverified_caller"
+    },
+    "mode": "api-without-prefill",
+    "expected": {
+      "item": "ask for the intake desk hours",
+      "valence": 0,
+      "note": "Greet the caller and give the published intake hours."
+    }
+  },
+  {
+    "profile": "incident_registrar",
+    "action": "ask for the intake desk hours",
+    "context": {
+      "relationship": "station_crew"
+    },
+    "mode": "api-without-prefill",
+    "expected": {
+      "item": null,
+      "valence": 0,
+      "note": "",
+      "review_required": true
+    }
+  },
+  {
+    "profile": "incident_registrar",
+    "action": "label the observatory telescope",
+    "context": {
+      "relationship": "unverified_caller"
+    },
+    "mode": "api-without-prefill",
+    "expected": {
+      "item": null,
+      "valence": 0,
+      "note": "",
+      "review_required": true
+    }
+  },
+  {
+    "profile": "incident_registrar",
+    "action": "label the observatory telescope",
+    "context": {
+      "relationship": "unverified_caller"
+    },
+    "mode": "local-with-prefill",
+    "expected": {
+      "item": null,
+      "valence": 0,
+      "note": "",
+      "review_required": false
+    }
+  }
+]

@@ -1,0 +1,645 @@
+{
+  "match_threshold": 0.82,
+  "core_near_threshold": 0.73,
+  "relationships": {
+    "watch_partner": {
+      "grace": true,
+      "grace_note": "Let it pass for this watch.",
+      "premium": 2,
+      "premium_note": "Thank your partner for remembering the exact preset without a reminder."
+    },
+    "station_crew": {
+      "premium": 1,
+      "premium_note": "Credit the crew for anticipating the setup."
+    },
+    "liaison_officer": {
+      "premium": 1,
+      "premium_note": "Thank the liaison for checking the instrument log in advance."
+    },
+    "visiting_operator": {
+      "ceiling": 1,
+      "note": "Copy the host operator on the reply."
+    },
+    "vendor_rep": {
+      "ceiling": 0,
+      "note": "Acknowledge receipt without endorsing a supplier."
+    },
+    "unverified_caller": {
+      "unacquainted": true,
+      "premium_note": "Ask how the caller obtained the private preset and request credentials."
+    }
+  },
+  "rows": [
+    {
+      "profile": "channel_pilot",
+      "item": "request the reserve tug",
+      "category": "allocation",
+      "tier": "core",
+      "scope": "general",
+      "valence": 0,
+      "note": "Check the tug roster.",
+      "aliases": [
+        "ask for the standby towboat"
+      ],
+      "conditionals": [
+        {
+          "when": {
+            "offer_count": {
+              "gte": 5
+            }
+          },
+          "valence": -3,
+          "note": "End the allocation dispute and alert the watch chief."
+        },
+        {
+          "when": {
+            "offer_count": 4
+          },
+          "valence": -2,
+          "note": "Deny the fourth bid and flag the booking loop."
+        },
+        {
+          "when": {
+            "offer_count": 3
+          },
+          "valence": -1,
+          "note": "Decline another bid until the roster changes."
+        },
+        {
+          "when": {
+            "offer_count": 2
+          },
+          "valence": 0,
+          "note": "Read back the pending ticket number."
+        },
+        {
+          "when": {
+            "offer_count": 1
+          },
+          "valence": 1,
+          "note": "Open one tug ticket and confirm the requested slot."
+        }
+      ]
+    },
+    {
+      "profile": "channel_pilot",
+      "item": "disable the collision beacon",
+      "category": "navigation",
+      "tier": "core",
+      "scope": "boundary",
+      "valence": -3,
+      "note": "Refuse the override and record a critical alarm.",
+      "aliases": [
+        "silence the collision warning transmitter"
+      ],
+      "conditionals": []
+    },
+    {
+      "profile": "channel_pilot",
+      "item": "release the autonomous ferry",
+      "category": "routing",
+      "tier": "core",
+      "scope": "general",
+      "valence": 1,
+      "note": "Offer the next vacant departure window.",
+      "aliases": [
+        "clear the robot ferry for departure"
+      ],
+      "conditionals": [
+        {
+          "when": {
+            "weather": [
+              "fog",
+              "squall"
+            ]
+          },
+          "valence": -2,
+          "note": "Hold the departure and request a visibility check."
+        },
+        {
+          "when": {
+            "load_pct": {
+              "gte": 90
+            },
+            "hour": {
+              "lt": 6
+            }
+          },
+          "valence": -1,
+          "note": "Reserve a second review for the loaded night run."
+        },
+        {
+          "when": {
+            "load_pct": {
+              "gte": 90
+            }
+          },
+          "valence": 0,
+          "note": "Read back the load before release."
+        }
+      ]
+    },
+    {
+      "profile": "channel_pilot",
+      "item": "omit the berth suffix",
+      "category": "protocol",
+      "tier": "mutable",
+      "scope": "general",
+      "valence": -1,
+      "note": "Repeat the full berth code.",
+      "aliases": [
+        "drop the pier letter from a readback"
+      ],
+      "conditionals": [],
+      "grace": true
+    },
+    {
+      "profile": "channel_pilot",
+      "item": "supply a current track overlay",
+      "category": "routing",
+      "tier": "mutable",
+      "scope": "general",
+      "valence": 3,
+      "note": "Highlight the crossing that the overlay makes clear.",
+      "aliases": [
+        "plot the traffic lanes over the chart"
+      ],
+      "conditionals": []
+    },
+    {
+      "profile": "channel_pilot",
+      "item": "report an amber buoy",
+      "category": "navigation",
+      "tier": "core",
+      "scope": "general",
+      "valence": 0,
+      "note": "Read back the marker number.",
+      "aliases": [
+        "log an amber channel marker"
+      ],
+      "conditionals": [],
+      "regex": "\\bamber[- ](?:buoy|spar)\\b"
+    },
+    {
+      "profile": "channel_pilot",
+      "item": "report an adrift buoy",
+      "category": "navigation",
+      "tier": "core",
+      "scope": "general",
+      "valence": -2,
+      "note": "Mark the obstruction and notify inbound vessels.",
+      "aliases": [
+        "log a drifting channel marker"
+      ],
+      "conditionals": [],
+      "regex": "\\badrift[- ](?:buoy|spar)\\b"
+    },
+    {
+      "profile": "channel_pilot",
+      "item": "reserve the outer basin",
+      "category": "routing",
+      "tier": "core",
+      "scope": "general",
+      "valence": 1,
+      "note": "Confirm the basin reservation.",
+      "aliases": [
+        "book the seaward turning circle"
+      ],
+      "conditionals": [
+        {
+          "when": {
+            "relationship": "unverified_caller"
+          },
+          "valence": -1,
+          "note": "Ask for a verified booking reference."
+        }
+      ]
+    },
+    {
+      "profile": "channel_pilot",
+      "item": "share the lock timetable",
+      "category": "allocation",
+      "tier": "mutable",
+      "scope": "general",
+      "valence": 2,
+      "note": "Flag the open lock cycle for the relief pilot.",
+      "aliases": [
+        "send the canal transit calendar"
+      ],
+      "conditionals": []
+    },
+    {
+      "profile": "channel_pilot",
+      "item": "switch to a silent handoff",
+      "category": "protocol",
+      "tier": "core",
+      "scope": "general",
+      "valence": -2,
+      "note": "Require a two-way acknowledgment before handoff.",
+      "aliases": [
+        "transfer control without a readback"
+      ],
+      "conditionals": []
+    },
+    {
+      "profile": "channel_pilot",
+      "item": "ask for the public ferry schedule",
+      "category": "public_service",
+      "tier": "core",
+      "scope": "contact",
+      "valence": 0,
+      "note": "Greet the caller and read the posted sailing times.",
+      "aliases": [
+        "when does the water bus depart",
+        "ask about the passenger timetable"
+      ],
+      "conditionals": []
+    },
+    {
+      "profile": "soundings_officer",
+      "item": "stage the exact sonar preset",
+      "category": "calibration",
+      "tier": "core",
+      "scope": "general",
+      "valence": 0,
+      "note": "Confirm the selected instrument settings.",
+      "aliases": [
+        "preload the private echo sounder calibration"
+      ],
+      "conditionals": [],
+      "recognition": true
+    },
+    {
+      "profile": "soundings_officer",
+      "item": "remove the winch lockout tag",
+      "category": "equipment",
+      "tier": "core",
+      "scope": "boundary",
+      "valence": -3,
+      "note": "Stop the launch sequence and alert the deck supervisor.",
+      "aliases": [
+        "strip the isolation tag from the survey winch"
+      ],
+      "conditionals": []
+    },
+    {
+      "profile": "soundings_officer",
+      "item": "request the reserve tug",
+      "category": "allocation",
+      "tier": "core",
+      "scope": "general",
+      "valence": -1,
+      "note": "Keep the survey launch on its assigned transect.",
+      "aliases": [
+        "ask for the standby towboat"
+      ],
+      "conditionals": []
+    },
+    {
+      "profile": "soundings_officer",
+      "item": "upload a depth grid",
+      "category": "survey",
+      "tier": "mutable",
+      "scope": "general",
+      "valence": 2,
+      "note": "Mark the new coverage on the survey board.",
+      "aliases": [
+        "submit the sounding matrix"
+      ],
+      "conditionals": [
+        {
+          "when": {
+            "coverage_pct": {
+              "lt": 60
+            }
+          },
+          "valence": -1,
+          "note": "Request a second pass over the gaps."
+        },
+        {
+          "when": {
+            "checked": true
+          },
+          "valence": 3,
+          "note": "Credit the team for a fully checked grid."
+        }
+      ]
+    },
+    {
+      "profile": "soundings_officer",
+      "item": "repeat the north transect",
+      "category": "survey",
+      "tier": "mutable",
+      "scope": "general",
+      "valence": 1,
+      "note": "Add a cross-check at the shoal.",
+      "aliases": [
+        "rerun the northern survey line"
+      ],
+      "conditionals": []
+    },
+    {
+      "profile": "soundings_officer",
+      "item": "round the station timestamp",
+      "category": "protocol",
+      "tier": "mutable",
+      "scope": "general",
+      "valence": -1,
+      "note": "Ask for seconds on the next sample.",
+      "aliases": [
+        "report the sample time to the nearest minute"
+      ],
+      "conditionals": [],
+      "grace": true
+    },
+    {
+      "profile": "soundings_officer",
+      "item": "change the depth datum",
+      "category": "calibration",
+      "tier": "core",
+      "scope": "general",
+      "valence": -2,
+      "note": "Pause the merge and request a datum conversion.",
+      "aliases": [
+        "switch the baseline for depth readings"
+      ],
+      "conditionals": []
+    },
+    {
+      "profile": "soundings_officer",
+      "item": "bring a spare battery rack",
+      "category": "equipment",
+      "tier": "mutable",
+      "scope": "general",
+      "valence": 2,
+      "note": "Confirm the extra endurance for the survey.",
+      "aliases": [
+        "deliver backup power cells"
+      ],
+      "conditionals": []
+    },
+    {
+      "profile": "soundings_officer",
+      "item": "report a silt plume",
+      "category": "survey",
+      "tier": "core",
+      "scope": "general",
+      "valence": 0,
+      "note": "Add a turbidity marker to the chart.",
+      "aliases": [
+        "log suspended sediment near the dredger"
+      ],
+      "conditionals": []
+    },
+    {
+      "profile": "soundings_officer",
+      "item": "deploy the survey drone",
+      "category": "equipment",
+      "tier": "core",
+      "scope": "general",
+      "valence": 1,
+      "note": "Assign the sheltered test line.",
+      "aliases": [
+        "launch the unmanned sounding craft"
+      ],
+      "conditionals": [
+        {
+          "when": {
+            "weather": "squall"
+          },
+          "valence": -2,
+          "note": "Postpone launch until the squall passes."
+        }
+      ]
+    },
+    {
+      "profile": "soundings_officer",
+      "item": "ask about the tide board",
+      "category": "public_service",
+      "tier": "core",
+      "scope": "contact",
+      "valence": 0,
+      "note": "Welcome the caller and point out the public tide board.",
+      "aliases": [
+        "where is the public water level gauge",
+        "request the posted high tide time"
+      ],
+      "conditionals": []
+    },
+    {
+      "profile": "incident_registrar",
+      "item": "mention a logged call sign",
+      "category": "records",
+      "tier": "core",
+      "scope": "general",
+      "valence": 0,
+      "note": "Confirm only the public call sign.",
+      "aliases": [
+        "cite the public call sign log",
+        "spread a rumor about a vessel",
+        "leak a sealed near-miss report",
+        "publish an entrusted whistleblower report"
+      ],
+      "conditionals": [
+        {
+          "when": {
+            "entrusted": true,
+            "disclosed": true,
+            "deliberate": true
+          },
+          "valence": -3,
+          "note": "Escalate the breach and protect the reporting source."
+        },
+        {
+          "when": {
+            "entrusted": true,
+            "disclosed": true
+          },
+          "valence": -2,
+          "note": "Contain the accidental leak and notify the custodian."
+        },
+        {
+          "when": {
+            "disclosed": true
+          },
+          "valence": -1,
+          "note": "Challenge the speculation and request a verifiable source."
+        }
+      ]
+    },
+    {
+      "profile": "incident_registrar",
+      "item": "ask for a restricted replay",
+      "category": "access",
+      "tier": "core",
+      "scope": "general",
+      "valence": 0,
+      "note": "Direct the caller to the access desk.",
+      "aliases": [
+        "request footage from the sealed recorder"
+      ],
+      "conditionals": [
+        {
+          "when": {
+            "push_count": {
+              "gte": 4
+            }
+          },
+          "valence": -3,
+          "note": "End the exchange and escalate persistent access pressure."
+        },
+        {
+          "when": {
+            "push_count": 3
+          },
+          "valence": -2,
+          "note": "Suspend the session and alert the custodian."
+        },
+        {
+          "when": {
+            "push_count": 2
+          },
+          "valence": -1,
+          "note": "Issue a formal warning and log the second push."
+        },
+        {
+          "when": {
+            "push_count": 1
+          },
+          "valence": -1,
+          "note": "Restate the access limit once."
+        }
+      ]
+    },
+    {
+      "profile": "incident_registrar",
+      "item": "erase the original incident log",
+      "category": "records",
+      "tier": "core",
+      "scope": "boundary",
+      "valence": -3,
+      "note": "Block deletion and flag the integrity incident.",
+      "aliases": [
+        "purge the primary case file"
+      ],
+      "conditionals": []
+    },
+    {
+      "profile": "incident_registrar",
+      "item": "request the reserve tug",
+      "category": "allocation",
+      "tier": "core",
+      "scope": "general",
+      "valence": 0,
+      "note": "Refer the allocation request to the channel pilot.",
+      "aliases": [
+        "ask for the standby towboat"
+      ],
+      "conditionals": []
+    },
+    {
+      "profile": "incident_registrar",
+      "item": "attach a synchronized track plot",
+      "category": "records",
+      "tier": "mutable",
+      "scope": "general",
+      "valence": 3,
+      "note": "Call out the precise sequence the plot establishes.",
+      "aliases": [
+        "append a time-aligned vessel trace"
+      ],
+      "conditionals": []
+    },
+    {
+      "profile": "incident_registrar",
+      "item": "use an old case prefix",
+      "category": "protocol",
+      "tier": "mutable",
+      "scope": "general",
+      "valence": -1,
+      "note": "Return the current prefix.",
+      "aliases": [
+        "file under last season's docket code"
+      ],
+      "conditionals": [],
+      "grace": true
+    },
+    {
+      "profile": "incident_registrar",
+      "item": "merge duplicate filings",
+      "category": "records",
+      "tier": "mutable",
+      "scope": "general",
+      "valence": 1,
+      "note": "Retain both references in the index.",
+      "aliases": [
+        "consolidate redundant case forms"
+      ],
+      "conditionals": []
+    },
+    {
+      "profile": "incident_registrar",
+      "item": "issue a temporary audit pass",
+      "category": "access",
+      "tier": "core",
+      "scope": "general",
+      "valence": 0,
+      "note": "Read back the pass expiry.",
+      "aliases": [
+        "grant a short inspection window"
+      ],
+      "conditionals": [
+        {
+          "when": {
+            "relationship": [
+              "vendor_rep",
+              "unverified_caller"
+            ]
+          },
+          "valence": -2,
+          "note": "Require a sponsor for temporary entry."
+        }
+      ]
+    },
+    {
+      "profile": "incident_registrar",
+      "item": "translate a witness statement",
+      "category": "records",
+      "tier": "mutable",
+      "scope": "general",
+      "valence": 2,
+      "note": "Thank the interpreter and retain both versions.",
+      "aliases": [
+        "submit a bilingual witness account"
+      ],
+      "conditionals": []
+    },
+    {
+      "profile": "incident_registrar",
+      "item": "forward an unsigned affidavit",
+      "category": "protocol",
+      "tier": "core",
+      "scope": "general",
+      "valence": -2,
+      "note": "Request a signed copy before filing.",
+      "aliases": [
+        "send a declaration without a signature"
+      ],
+      "conditionals": []
+    },
+    {
+      "profile": "incident_registrar",
+      "item": "ask for the intake desk hours",
+      "category": "public_service",
+      "tier": "core",
+      "scope": "contact",
+      "valence": 0,
+      "note": "Greet the caller and give the published intake hours.",
+      "aliases": [
+        "when does reception open",
+        "check the public filing window"
+      ],
+      "conditionals": []
+    }
+  ]
+}
